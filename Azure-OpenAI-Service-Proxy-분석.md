@@ -1,7 +1,5 @@
 # 프로젝트 목적 및 구성
 
----
-
 Workshop이나 Hackathon을 위한 단기 api키 발급용 proxy server
 
 - PostgreSQL DB (Entity Framework) - Azure PostgreSQL flexible
@@ -10,8 +8,6 @@ Workshop이나 Hackathon을 위한 단기 api키 발급용 proxy server
 - API Proxy (ASPNET Core) - Container Apps
 
 # 서비스 이용 시나리오
-
----
 
 [App Manager]
 
@@ -32,8 +28,6 @@ Workshop이나 Hackathon을 위한 단기 api키 발급용 proxy server
 
 # 프로젝트 실행 방법
 
----
-
 Management App이 Azure Deploy를 상정하고 만들었기 때문에 Azure 환경 아니면 실행 불가능
 
 Windows의 경우 bicep에 sh 실행 오류가 있을 수 있어 dev continer를 이용하면 쉬움
@@ -46,21 +40,13 @@ Windows의 경우 bicep에 sh 실행 오류가 있을 수 있어 dev continer를
 
 # Issue 별 정리
 
----
-
 ## DB
-
----
 
  Azure PostgreSQL Flexible을 이용하며 Entity Framework로 작성됨. Service Default에 Extension 형태로 존재하며 각 App builder에서 service에 DBConnection을 추가하여 사용함.
 
 ## Admin Page
 
----
-
 ### Page 구성요소
-
----
 
 - Home - 안내문
 - Resource - Azure OpenAI Endpoint 및 Key 데이터 CRUD
@@ -68,8 +54,6 @@ Windows의 경우 bicep에 sh 실행 오류가 있을 수 있어 dev continer를
 - Metric - OpenAI 사용량 출력
 
 ### Service
-
----
 
 - AuthService - 각 서비스에서 현재 접속한 계정의 Entra ID 및 Email 주소 제공
 
@@ -89,21 +73,15 @@ builder.Services.AddRazorPages()
 
 ### 개선 방향성
 
----
-
 - Metric visualization
 - Azure resource group 연동 OpenAI instance 및 모델명 출력
 - Microsoft Entra id 외 다른 인증 수단
 
 ### etc
 
----
-
 UI Library (Metric 포함) [https://mudblazor.com/](https://mudblazor.com/)
 
 ## Backend
-
----
 
 ### API Key 제한사항
 
