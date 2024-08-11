@@ -1,0 +1,70 @@
+# [#20] OpenAPI linting 목표와 작업정의
+> https://github.com/aliencube/azure-openai-sdk-proxy/issues/20
+
+## 작업목표 : 쉽고 편하게 API 엔드포인트를 문서화하자!
+- 서비스를 정확하게 문서화하는 데 필요한 작업량을 최소화
+- 분리된 서비스를 이해하고 연결하는 데 필요한 작업량을 최소화
+- 이러한 목표를 위해서 OpenAPI, 이른바 Swagger를 도입할것임
+> OpenAPI는 명세이며, SwaggerUI는 이러한 명세를 구현한 오픈소스
+
+- 원리를 간략히 설명하자면
+  - `openapi.json`과 같이 api의 기능을 설명하는 json 형태의 문서가 생성되며, 
+  - 이를 기반으로 swaggerUI 같은 도구가 구동됨. 
+  - 이를 정의할 때는 컨트롤러, 모델 등에 각주에 XML 태그를 사용해 정의하거나, annotation을 사용할 수도 있음. 
+  - 정의하는 내용은 엔드포인트의 제목, 내용, 필드별 필수값 여부, 필드별 예시값, 예시응답, 언제 어떤 http 응답코드가 반환되는지 설명
+  - 보안을 고려해서 `/swagger` 엔드포인트 접근시 권한을 요구할 수 있음
+  - 더 깊이 알아보려면 [ms learn| getting-started-with-swashbuckle](https://learn.microsoft.com/ko-kr/aspnet/core/tutorials/getting-started-with-swashbuckle?view=aspnetcore-8.0&tabs=visual-studio-code)를 추천함
+
+## 작업정의 : 의존성추가, 규칙정의, 규칙검사기, 배포파이프라인연결, 팀원들과 의사소통..
+- 프로젝트에 `Swashbucke` 관련 의존성 추가
+  - 린팅을 위해서는 `Swashbuckle.AspNetCore.Annotations`가 꼭 포함되었으면 좋겠음
+- 린트 규칙 정의하기 : 어떤 컨트롤러, 모델에 대해서, 어디까지 작성할까?
+- 린트 규칙을 검사하는 `Roslyn 분석기` 작성, nuget 패키지로 말아 배포
+- github actions 파이프라인에 포함
+- 팀원들에게 `OpenAPI 도입의 목표`를 설명, Best Practice 공유해서 긍정적인 피드백 루프를 주기, 필요한 경우 팀원들을 독려하기
+- 만약 린트 규칙 검사에 실패한 경우 배포 파이프라인을 계속할지는 팀원들과 다같이 고민
+  
+## 작업시기 : 배포파이프라인/API 구현이전
+- OpenAPI 도입의 목표 설명과 배포 여부 판단은 배포 파이프라인 구성 전에, 
+- Roslyn 분석기 구현은 가능하면 API 엔드포인트 코드 작성과 배포 파이프라인 구성 이전, 혹은 API 구현 작업진행 50% 이전에는 완료되면 좋겠음
+
+## 기타의견
+
+### 😊 린트규칙을 검사하는 과정이 괴롭지 않으면 좋겠음
+- **자동화하자!**
+  - 그리고 린트 규칙은 사람 손을 거치지 않고 깃헙 액션 등 자동화했으면 좋겠음 
+  - 사람 손을 탄다면 규칙을 검사하는 사람도 당하는 사람도 서로 힘들것 같음 
+- **긍정적인 피드백을 주고받자!**
+  - 함께 정한 규칙을 지키는 것은 중요하지만 그 과정이 결코 괴롭지 않으면 좋겠음
+  - 좋았던 점을 공유하면 모두가 좋았던 점을 본받을 수 있게됨
+  - 따라서 안좋은 점을 꺼내어 지적하기보다, 디스코드 내에선 좋았던 점을 공유하면 좋겠음
+
+
+### 🥊 Swashbuckle.AspNetCore.Annotations 도입 강력 주장!
+- 아래와 같이 각주내 XML로 정의된 경우 파싱하기 까다로울 것 같으므로
+- 린팅을 위해 꼭 `Swashbuckle.AspNetCore.Annotations`를 도입하면 좋겠음
+```c#
+/** XML로 정의된 버전 */
+/// <summary>
+/// This is a summary of the API endpoint.
+/// </summary>
+/// <param name="id">The ID of the item</param>
+/// <returns>Returns the item details</returns>
+[HttpGet("{id}")]
+public ActionResult<Item> GetItem(int id)
+{
+    // Implementation
+}
+```
+```c#
+/**  annotation으로 정의된 버전 */
+[HttpGet("{id}")]
+[SwaggerOperation(Summary = "Gets an item by ID", Description = "Returns the details of the item specified by the ID.")]
+[SwaggerResponse(200, "Returns the item details")]
+[SwaggerResponse(404, "Item not found")]
+public ActionResult<Item> GetItem(int id)
+{
+    // Implementation
+}
+
+```
