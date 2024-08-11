@@ -1,4 +1,5 @@
 # [#20] OpenAPI linting 목표와 작업정의
+> 작성자 : 박태영
 > https://github.com/aliencube/azure-openai-sdk-proxy/issues/20
 
 ## 작업목표 : 쉽고 편하게 API 엔드포인트를 문서화하자!
