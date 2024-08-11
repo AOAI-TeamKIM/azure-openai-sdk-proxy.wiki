@@ -1,5 +1,6 @@
 # 프로젝트 목적 및 구성
 [https://microsoft.github.io/azure-openai-service-proxy/](https://microsoft.github.io/azure-openai-service-proxy/)
+
 Workshop이나 Hackathon을 위한 단기 api키 발급용 proxy server
 
 - PostgreSQL DB (Entity Framework) - Azure PostgreSQL flexible
