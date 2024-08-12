@@ -41,8 +41,3 @@
 <img width="1180" alt="image" src="https://github.com/user-attachments/assets/d9747ccb-b472-44fe-bdf9-45578e0e68a4">
 
 - 일단 인증이 되지는 않지만 일단 흐름은 이해했음
-
-## sdk-proxy라면
-
-### 사용자 플레이그라운드 화면에 더 많은 기능
-<img width="1001" alt="image" src="https://github.com/user-attachments/assets/e140a30b-0c24-4f2f-9288-41c97db1b68f">
