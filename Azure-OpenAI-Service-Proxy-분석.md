@@ -41,10 +41,6 @@ Windows의 경우 bicep에 sh 실행 오류가 있을 수 있어 dev continer를
 
 # Issue 별 정리
 
-## DB
-
- Azure PostgreSQL Flexible을 이용하며 Entity Framework로 작성됨. Service Default에 Extension 형태로 존재하며 각 App builder에서 service에 DBConnection을 추가하여 사용함.
-
 ## Admin Page
 
 ### Page 구성요소
@@ -84,8 +80,70 @@ UI Library (Metric 포함) [https://mudblazor.com/](https://mudblazor.com/)
 
 ## Backend
 
-### API Key 제한사항
+### DB
+
+ Azure PostgreSQL Flexible을 이용하며 SQL과 Entity Framework로 작성됨. Service Default에 Extension 형태로 존재하며 각 App builder에서 service에 DBConnection을 추가하여 사용함.
+
+ CRUD 로직은 SQL로 작성되어 있으며 Entity Framework에선 모델 정의 및 호출만 함. 각 서비스 및 미들웨어에선 SQL Function을 호출하여 검증된 결과값으로 로직 실행.
+
+[예시]
+
+```sql
+-- Event 공유 링크를 클릭하여 API Key를 부여받은 유저의 테이블
+CREATE TABLE aoai.event_attendee (
+    user_id character varying(128) NOT NULL,
+    event_id character varying(50) NOT NULL,
+    active boolean NOT NULL,
+    api_key character varying(36) NOT NULL
+);
+
+-- Event 참여자 추가 SQL 함수
+-- API Key는 단순 uuid를 생성하여 eventid 및 userid에 매핑해서 사용
+CREATE FUNCTION aoai.add_event_attendee(p_user_id character varying, p_event_id character varying) RETURNS uuid
+    LANGUAGE plpgsql
+    AS $$
+DECLARE
+    v_api_key character varying;
+BEGIN
+	SELECT api_key INTO v_api_key FROM aoai.event_attendee WHERE user_id = p_user_id AND event_id = p_event_id;
+
+    IF v_api_key IS NULL THEN
+		v_api_key := aoai.gen_random_uuid();
+
+		INSERT INTO aoai.event_attendee(user_id, event_id, active, api_key)
+		VALUES (p_user_id, p_event_id, true, v_api_key);
+	END IF;
+
+    RETURN v_api_key;
+END;
+```
+
+```csharp
+// AttendeeService.cs
+public async Task<string> AddAttendeeAsync(string userId, string eventId)
+{
+    var result = await db.Set<AttendeeApiKey>()
+        .FromSqlRaw(
+            "SELECT * FROM aoai.add_event_attendee(@userId, @eventId)",
+            new NpgsqlParameter("@userId", userId),
+            new NpgsqlParameter("@eventId", eventId)
+        )
+        .ToListAsync();
+
+    if (result.Count == 0)
+        throw new NpgsqlException("Failed to add attendee");
+
+    return result[0].ApiKey.ToString();
+}
+```
+
+### Authorization
 
 time-limited API key and endpoint
 
 api key 형식: event-id@shared-code/email-address
+
+- Registration page의 경우 jwt를 이용, user id string으로 event attend 및 auth를 진행 (e-mail?)
+- Playground의 경우 api key를 이용, Request Context 모델로 OpenAI 요청 처리
+
+Middleware를 이용해 JWT Scheme과 API Scheme을 나눠 놓음. Route 매핑에서 Authorize Attribute를 통해 인증방식 선택, http header 데이터를 지정한 authorize handler에 넘겨 처리함.
