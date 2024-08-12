@@ -69,3 +69,9 @@ public ActionResult<Item> GetItem(int id)
 }
 
 ```
+
+## 저스틴님 코멘트
+
+- OpenAPI 린팅을 위한 도구는 VSCode 익스텐션 중에 이게 제일 좋습니다: https://marketplace.visualstudio.com/items?itemName=stoplight.spectral
+- 아무래도 shift-left 해서 로컬에서 먼저 할 것 다 하고 넘기는 게 좋죠
+- 물론 깃헙 액션에도 이 spectral CLI로 돌려서 한 번 더 체크하면 좋습니다: https://stoplight.io/open-source/spectral
