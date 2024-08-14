@@ -1,41 +1,30 @@
-[[Playground\] Component - list of events - page redirection](https://github.com/aliencube/azure-openai-sdk-proxy/issues/182) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [playground](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aplayground) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
+- **Playground**
+  - [\[Playground\] Component - list of events - page redirection](https://github.com/aliencube/azure-openai-sdk-proxy/issues/182)
+  - [\[Playground\] Component - list of events](https://github.com/aliencube/azure-openai-sdk-proxy/issues/181)
+  - [\[Playground\] Component for auth](https://github.com/aliencube/azure-openai-sdk-proxy/issues/177)
+  - [\[Playground\] Component - list of deployment models](https://github.com/aliencube/azure-openai-sdk-proxy/issues/172)
+  - [\[Playground\] Component - button to display a given input](https://github.com/aliencube/azure-openai-sdk-proxy/issues/171)
+  - [\[Playground\] Refactoring `OpenAIApiClient`](https://github.com/aliencube/azure-openai-sdk-proxy/issues/163)
+- **OpenAPI**
+  - [\[OpenAPI\] Add endpoint for list of events](https://github.com/aliencube/azure-openai-sdk-proxy/issues/179)
+  - [\[OpenAPI\] Add security auth](https://github.com/aliencube/azure-openai-sdk-proxy/issues/174)
+  - [\[OpenAPI\] Add endpoint for list of deployment models](https://github.com/aliencube/azure-openai-sdk-proxy/issues/169)
+- **Backend API**
+  - [\[Backend API\] Implement endpoint for list of events](https://github.com/aliencube/azure-openai-sdk-proxy/issues/180)
+  - [\[Backend API\] Implementation for internal auth](https://github.com/aliencube/azure-openai-sdk-proxy/issues/176)
+  - [\[Backend API\] Interface design for internal auth](https://github.com/aliencube/azure-openai-sdk-proxy/issues/175)
+  - [\[Backend API\] Implement endpoint for list of deployment models](https://github.com/aliencube/azure-openai-sdk-proxy/issues/170)
+  - [\[Backend API\] `OpenAISettingsBuilder.WithKeyVault()
+  - [\[Backend API\] `OpenAISettingsBuilder.WithAppSettings()
+  - [\[Backend API\] Builder pattern that returns `OpenAISettings`](https://github.com/aliencube/azure-openai-sdk-proxy/issues/166)
+  - [\[Backend API\] Add extension method `AddOpenAISettingsFromKeyVault`](https://github.com/aliencube/azure-openai-sdk-proxy/issues/164)
+  - [\[Backend API\] OpenAPI doc linting](https://github.com/aliencube/azure-openai-sdk-proxy/issues/20)
+- **Chat Completions**
+  - [\[Chat Completions\] Response payload definition](https://github.com/aliencube/azure-openai-sdk-proxy/issues/22)
+  - [\[Chat Completions\] Request payload definition](https://github.com/aliencube/azure-openai-sdk-proxy/issues/21)
 
-[[Playground\] Component - list of events](https://github.com/aliencube/azure-openai-sdk-proxy/issues/181) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [playground](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aplayground) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
+- **AppHost**
+  - [\[AppHost\] Add Azure Key Vault orchestration](https://github.com/aliencube/azure-openai-sdk-proxy/issues/165)
 
-[[Backend API\] Implement endpoint for list of events](https://github.com/aliencube/azure-openai-sdk-proxy/issues/180) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
 
-[[OpenAPI\] Add endpoint for list of events](https://github.com/aliencube/azure-openai-sdk-proxy/issues/179) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
 
-[[Playground\] Component for auth](https://github.com/aliencube/azure-openai-sdk-proxy/issues/177) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [playground](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aplayground) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Backend API\] Implementation for internal auth](https://github.com/aliencube/azure-openai-sdk-proxy/issues/176) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Backend API\] Interface design for internal auth](https://github.com/aliencube/azure-openai-sdk-proxy/issues/175) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[OpenAPI\] Add security auth](https://github.com/aliencube/azure-openai-sdk-proxy/issues/174) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Playground\] Component - list of deployment models](https://github.com/aliencube/azure-openai-sdk-proxy/issues/172) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [playground](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aplayground) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Playground\] Component - button to display a given input](https://github.com/aliencube/azure-openai-sdk-proxy/issues/171) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [playground](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aplayground) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Backend API\] Implement endpoint for list of deployment models](https://github.com/aliencube/azure-openai-sdk-proxy/issues/170) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[OpenAPI\] Add endpoint for list of deployment models](https://github.com/aliencube/azure-openai-sdk-proxy/issues/169) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Backend API\] `OpenAISettingsBuilder.WithKeyVault()` 구현](https://github.com/aliencube/azure-openai-sdk-proxy/issues/168) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Backend API\] `OpenAISettingsBuilder.WithAppSettings()` 구현](https://github.com/aliencube/azure-openai-sdk-proxy/issues/167) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Backend API\] Builder pattern that returns `OpenAISettings`](https://github.com/aliencube/azure-openai-sdk-proxy/issues/166) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[AppHost\] Add Azure Key Vault orchestration](https://github.com/aliencube/azure-openai-sdk-proxy/issues/165) [apphost](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aapphost) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Backend API\] Add extension method `AddOpenAISettingsFromKeyVault`](https://github.com/aliencube/azure-openai-sdk-proxy/issues/164) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Playground\] Refactoring `OpenAIApiClient`](https://github.com/aliencube/azure-openai-sdk-proxy/issues/163) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [playground](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aplayground) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Chat Completions\] Response payload definition](https://github.com/aliencube/azure-openai-sdk-proxy/issues/22) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Chat Completions\] Request payload definition](https://github.com/aliencube/azure-openai-sdk-proxy/issues/21) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
-
-[[Backend API\] OpenAPI doc linting](https://github.com/aliencube/azure-openai-sdk-proxy/issues/20) [backend](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Abackend) [ossca](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Aossca) [task](https://github.com/aliencube/azure-openai-sdk-proxy/issues?q=is%3Aopen+is%3Aissue+label%3Atask)
