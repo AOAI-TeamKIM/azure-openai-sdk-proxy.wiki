@@ -5,10 +5,10 @@
 ## 작업목표 : 쉽고 편하게 API 엔드포인트를 문서화하자!
 - 서비스를 정확하게 문서화하는 데 필요한 작업량을 최소화
 - 분리된 서비스를 이해하고 연결하는 데 필요한 작업량을 최소화
-- 이러한 목표를 위해서 OpenAPI, 이른바 Swagger를 도입할것임
+- ==이러한 목표를 위해서 OpenAPI, 이른바 Swagger를 도입할것임==
 > OpenAPI는 명세이며, SwaggerUI는 이러한 명세를 구현한 오픈소스
 
-- 원리를 간략히 설명하자면
+- ==원리를 간략히 설명하자면==
   - `openapi.json`과 같이 api의 기능을 설명하는 json 형태의 문서가 생성되며, 
   - 이를 기반으로 swaggerUI 같은 도구가 구동됨. 
   - 이를 정의할 때는 컨트롤러, 모델 등에 각주에 XML 태그를 사용해 정의하거나, annotation을 사용할 수도 있음. 
@@ -26,7 +26,7 @@
 - 만약 린트 규칙 검사에 실패한 경우 배포 파이프라인을 계속할지는 팀원들과 다같이 고민
   
 ## 작업시기 : 배포파이프라인/API 구현이전
-- OpenAPI 도입의 목표 설명과 배포 여부 판단은 배포 파이프라인 구성 전에, 
+- ==OpenAPI 도입의 목표 설명과 배포 여부 판단은 배포 파이프라인 구성 전에,==
 - Roslyn 분석기 구현은 가능하면 API 엔드포인트 코드 작성과 배포 파이프라인 구성 이전, 혹은 API 구현 작업진행 50% 이전에는 완료되면 좋겠음
 
 ## 기타의견
@@ -42,8 +42,8 @@
 
 
 ### 🥊 Swashbuckle.AspNetCore.Annotations 도입 강력 주장!
-- 아래와 같이 각주내 XML로 정의된 경우 파싱하기 까다로울 것 같으므로
-- 린팅을 위해 꼭 `Swashbuckle.AspNetCore.Annotations`를 도입하면 좋겠음
+- ==아래와 같이 각주내 XML로 정의된 경우 파싱하기 까다로울 것 같으므로==
+- ==린팅을 위해 꼭 `Swashbuckle.AspNetCore.Annotations`를 도입하면 좋겠음==
 ```c#
 /** XML로 정의된 버전 */
 /// <summary>
@@ -81,13 +81,13 @@ public ActionResult<Item> GetItem(int id)
   - task [OpenAPI] Add endpoint for list of deployment models #169
 
 ## 저스틴님의 코멘트
-- OpenAPI 린팅을 위한 도구는 VSCode 익스텐션 중에 이게 제일 좋습니다: https://marketplace.visualstudio.com/items?itemName=stoplight.spectral
+- ==OpenAPI 린팅을 위한 도구는 VSCode 익스텐션 중에 이게 제일 좋습니다==: https://marketplace.visualstudio.com/items?itemName=stoplight.spectral
   - 생성된 openai.json을 파일저장 또는 타이핑시 린트해주는 확장
   - 아무래도 shift-left 해서 로컬에서 먼저 할 것 다 하고 넘기는 게 좋음
-  - 태영 첨언) swagger json이 런타임에 생성되므로, 이런 명령어나 다른 패키지를 사용해 json을 떨구고 린팅할 필요가 있음. 혹은 구구절절 닷넷 분석코드를 짜거나.. `curl https://localhost:5001/swagger/v1/swagger.json -o swagger.json`
+  - ==태영 첨언) swagger json이 런타임에 생성되므로, 이런 명령어나 다른 패키지를 사용해 json을 떨구고 린팅할 필요가 있음. 혹은 구구절절 닷넷 분석코드를 짜거나..== `curl https://localhost:5001/swagger/v1/swagger.json -o swagger.json`
 - 물론 깃헙 액션에도 이 spectral CLI로 돌려서 한 번 더 체크하면 좋습니다: https://stoplight.io/open-source/spectral
   - 태영 첨언) 마찬가지로 생성된 openai.json을 린팅해주는 도구
 
 ## 건의,질문
-- (추가의견) task추가 [OpenAPI] 깃커밋하면 빌드/curl/린팅 자동화, 확장프로그램 설정, 깃헙 액션에서 린팅검사
-- (추가의견) OpenAPI 건은 작업순서상 개발 전에 완료되면 가장 좋을거 같아요
+- (추가의견) ==task추가 [OpenAPI] 깃커밋하면 빌드/curl/린팅 자동화, 확장프로그램 설정, 깃헙 액션에서 린팅검사==
+- (추가의견) ==OpenAPI 건은 작업순서상 개발 전에 완료되면 가장 좋을거 같아요==
