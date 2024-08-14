@@ -43,7 +43,7 @@
 
 ### 🥊 Swashbuckle.AspNetCore.Annotations 도입 강력 주장!
 - ==아래와 같이 각주내 XML로 정의된 경우 파싱하기 까다로울 것 같으므로==
-- ==린팅을 위해 꼭 `Swashbuckle.AspNetCore.Annotations`를 도입하면 좋겠음==
+- ==린팅을 위해 꼭 `Swashbuckle.AspNetCore.Annotations`를 도입하면 좋겠음== <<
 ```c#
 /** XML로 정의된 버전 */
 /// <summary>
@@ -67,7 +67,6 @@ public ActionResult<Item> GetItem(int id)
 {
     // Implementation
 }
-
 ```
 
 - 패키지 적용 샘플코드 https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/web-api-help-pages-using-swagger/samples/6.x/SwashbuckleSample
@@ -82,12 +81,33 @@ public ActionResult<Item> GetItem(int id)
 
 ## 저스틴님의 코멘트
 - ==OpenAPI 린팅을 위한 도구는 VSCode 익스텐션 중에 이게 제일 좋습니다==: https://marketplace.visualstudio.com/items?itemName=stoplight.spectral
-  - 생성된 openai.json을 파일저장 또는 타이핑시 린트해주는 확장
+  - 생성된 openapi.json을 파일저장 또는 타이핑시 린트해주는 확장
   - 아무래도 shift-left 해서 로컬에서 먼저 할 것 다 하고 넘기는 게 좋음
   - ==태영 첨언) swagger json이 런타임에 생성되므로, 이런 명령어나 다른 패키지를 사용해 json을 떨구고 린팅할 필요가 있음. 혹은 구구절절 닷넷 분석코드를 짜거나..== `curl https://localhost:5001/swagger/v1/swagger.json -o swagger.json`
 - 물론 깃헙 액션에도 이 spectral CLI로 돌려서 한 번 더 체크하면 좋습니다: https://stoplight.io/open-source/spectral
-  - 태영 첨언) 마찬가지로 생성된 openai.json을 린팅해주는 도구
+  - 태영 첨언) 마찬가지로 생성된 openapi.json을 린팅해주는 도구
 
 ## 건의,질문
 - (추가의견) ==task추가 [OpenAPI] 깃커밋하면 빌드/curl/린팅 자동화, 확장프로그램 설정, 깃헙 액션에서 린팅검사==
 - (추가의견) ==OpenAPI 건은 작업순서상 개발 전에 완료되면 가장 좋을거 같아요==
+
+
+
+## 팀 질문
+
+- 나연님 왜 swagger.json을 다운받아야하는지 의문임, 저스틴님과 논의해봄
+
+- 지현님 OpenAPI린팅이란? 
+
+- 저스틴님 코멘트, 
+
+  - annotation은 컨트롤러 베이스에 사용하는것, 우리는 미니멀 API라서 사용하지 않음
+
+  - Swashbuckle는 자동으로 swagger 생성 (숙제도 그런식)
+
+  - 린팅이라함은? 신택스 하이라이팅 말고, prettier처럼 규칙을 잘 지켰는지 검사, openapi 스펙에 따라 잘 작성했는지 검사
+  - 한번 돌려봐야겠다!
+- 언제 해야할까? 나중에? 미리? : 
+  - shift-left 측면에서 먼저해보자! 린팅은 개발할때마다 필요하니
+  - 그리고 프론트, 백엔드간 명세를 사전에 합의하기 위해 OpenAPI를 선행하면 좋겠음
+

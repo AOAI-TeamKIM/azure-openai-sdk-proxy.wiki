@@ -5,3 +5,11 @@ Welcome to the azure-openai-sdk-proxy wiki! 🥳
 # docs 양식
 - 제목: `[관련된 이슈 번호] 컨텐츠 내용` (ex: `[#7] Admin page 방향성 블로그 글`, `[*] 앱 전체 구조/플로우 파악 공유`)
 - 내용은 자유롭게 기술
+
+
+
+- 나연님 화이팅!
+  - 업무의 분배는 task 단위일 것임
+  - `epic-feature-story-task` 순서니까 story 통째로 가져가면 너무 큼
+  - 의존성과 선후관계를 고려, 병렬진행 가능여부 고려
+
