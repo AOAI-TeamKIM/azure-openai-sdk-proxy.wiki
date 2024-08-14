@@ -1,4 +1,4 @@
-# [#20] OpenAPI linting 목표와 작업정의
+# [#20 task] OpenAPI linting 목표와 작업정의
 > 작성자 : 박태영
 > https://github.com/aliencube/azure-openai-sdk-proxy/issues/20
 
@@ -70,8 +70,24 @@ public ActionResult<Item> GetItem(int id)
 
 ```
 
-## 저스틴님 코멘트
+- 패키지 적용 샘플코드 https://github.com/dotnet/AspNetCore.Docs/tree/main/aspnetcore/tutorials/web-api-help-pages-using-swagger/samples/6.x/SwashbuckleSample
+- 적용방법 ms learn https://learn.microsoft.com/ko-kr/training/modules/improve-api-developer-experience-with-swagger/1-introduction
 
+- 스토리, task 모음
+  - task [Backend API] OpenAPI doc linting #20
+  - story [OpenAPI] OpenAPI spec #183 https://github.com/aliencube/azure-openai-sdk-proxy/  issues/183
+  - task [OpenAPI] Add endpoint for list of events #179
+  - task [OpenAPI] Add security auth #174
+  - task [OpenAPI] Add endpoint for list of deployment models #169
+
+## 저스틴님의 코멘트
 - OpenAPI 린팅을 위한 도구는 VSCode 익스텐션 중에 이게 제일 좋습니다: https://marketplace.visualstudio.com/items?itemName=stoplight.spectral
-- 아무래도 shift-left 해서 로컬에서 먼저 할 것 다 하고 넘기는 게 좋죠
+  - 생성된 openai.json을 파일저장 또는 타이핑시 린트해주는 확장
+  - 아무래도 shift-left 해서 로컬에서 먼저 할 것 다 하고 넘기는 게 좋음
+  - 태영 첨언) swagger json이 런타임에 생성되므로, 이런 명령어나 다른 패키지를 사용해 json을 떨구고 린팅할 필요가 있음. 혹은 구구절절 닷넷 분석코드를 짜거나.. `curl https://localhost:5001/swagger/v1/swagger.json -o swagger.json`
 - 물론 깃헙 액션에도 이 spectral CLI로 돌려서 한 번 더 체크하면 좋습니다: https://stoplight.io/open-source/spectral
+  - 태영 첨언) 마찬가지로 생성된 openai.json을 린팅해주는 도구
+
+## 건의,질문
+- (추가의견) task추가 [OpenAPI] 깃커밋하면 빌드/curl/린팅 자동화, 확장프로그램 설정, 깃헙 액션에서 린팅검사
+- (추가의견) OpenAPI 건은 작업순서상 개발 전에 완료되면 가장 좋을거 같아요
