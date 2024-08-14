@@ -114,3 +114,8 @@ public ActionResult<Item> GetItem(int id)
   - shift-left 측면에서 먼저해보자! 린팅은 개발할때마다 필요하니
   - 그리고 프론트, 백엔드간 명세를 사전에 합의하기 위해 OpenAPI를 선행하면 좋겠음
 
+- 궁극적으로는 database로 가겠지만, 현재로서는 정의된 요구사항이 없음
+  - 현재로서는 appsettings를 기반으로 OpenAISettings 객체 반환하는 빌더패턴을 만들고
+  - 그 다음에는 keyvault를 해보고
+  - 그 다음에 멀티 이벤트를 해보고
+  - 차근차근 함께 방향을 정하며 점진적으로 만들어나가고 싶음
