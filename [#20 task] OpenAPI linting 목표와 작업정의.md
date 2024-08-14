@@ -87,7 +87,10 @@ public ActionResult<Item> GetItem(int id)
 - 물론 깃헙 액션에도 이 spectral CLI로 돌려서 한 번 더 체크하면 좋습니다: https://stoplight.io/open-source/spectral
   - 태영 첨언) 마찬가지로 생성된 openapi.json을 린팅해주는 도구
 
+
+
 ## 건의,질문
+
 - (추가의견) ==task추가 [OpenAPI] 깃커밋하면 빌드/curl/린팅 자동화, 확장프로그램 설정, 깃헙 액션에서 린팅검사==
 - (추가의견) ==OpenAPI 건은 작업순서상 개발 전에 완료되면 가장 좋을거 같아요==
 

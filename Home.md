@@ -9,7 +9,12 @@ Welcome to the azure-openai-sdk-proxy wiki! 🥳
 
 
 - 나연님 화이팅!
-  - 업무의 분배는 task 단위일 것임
-  - `epic-feature-story-task` 순서니까 story 통째로 가져가면 너무 큼
-  - 의존성과 선후관계를 고려, 병렬진행 가능여부 고려
+  - 업무의 분배는 `task` 단위일 것임
+    - `epic-feature-story-task` 순서니까 `story` 통째로 가져가면 너무 큼
+    - 의존성과 선후관계를 고려, 병렬진행 가능여부 고려
+  - `task`를 토요일 전가지 나눠야함, 이후 진행은..
+    - `task`별 브랜치 관리할 것임
+    - `task`를 더 자세히 나눠야할 수 있음
+    - 커뮤니케이션은 이슈별 코멘트로 정리
+    - 합의한 후에 코드를 작성하자
 
