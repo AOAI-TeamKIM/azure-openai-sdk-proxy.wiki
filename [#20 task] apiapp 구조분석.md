@@ -10,8 +10,6 @@
 - [Swashbuckle 및 ASP.NET Core 시작](https://learn.microsoft.com/ko-kr/aspnet/core/tutorials/getting-started-with-swashbuckle?view=aspnetcore-8.0&tabs=visual-studio)
 - [Work with OpenAPI documents](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&ved=2ahUKEwil-sPYg_mHAxVSc_UHHWU3Cv4QFnoECBcQAQ&url=https%3A%2F%2Flearn.microsoft.com%2Fen-us%2Faspnet%2Fcore%2Ffundamentals%2Fminimal-apis%2Fopenapi%3Fview%3Daspnetcore-8.0&usg=AOvVaw3x9clq6MCA8A4dd2MUZVFH&opi=89978449)
 
-
-
 - minial api란, architected to create HTTP APIs with minimal dependencies. They're ideal for microservices and apps that want to include only the minimum files, features, and dependencies in ASP.NET Core.
 - minimal api와 controller-based API
   - minimal api는, 기본적으로 호스트 클래스를 숨기고 함수를 람다 식으로 사용하는 확장 메서드를 통한 구성 및 확장성에 중점을 둠. 
@@ -26,3 +24,38 @@
     - 기본 제공 뷰 렌더링 지원이 없습니다. 뷰를 렌더링하기 위해 [Razor Pages를](https://learn.microsoft.com/en-us/aspnet/core/tutorials/razor-pages/razor-pages-start?view=aspnetcore-8.0) 사용하는 것이 좋습니다.
     - [JsonPatch](https://www.nuget.org/packages/Microsoft.AspNetCore.JsonPatch/)에 대한 지원 없음
     - [OData](https://www.nuget.org/packages/Microsoft.AspNetCore.OData/)에 대한 지원 없음
+
+```C#
+app.AddWeatherForecast();
+app.AddChatCompletions();
+```
+
+```C#
+public static RouteHandlerBuilder AddWeatherForecast(this WebApplication app)
+{
+    var builder = app.MapGet(EndpointUrls.WeatherForecast, () =>
+    {
+        var forecast = Enumerable.Range(1, 5).Select(index =>
+            new WeatherForecast
+            (
+                DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+                Random.Shared.Next(-20, 55),
+                summaries[Random.Shared.Next(summaries.Length)]
+            ))
+            .ToArray();
+        return Results.Ok(forecast);
+    })
+    .Produces<WeatherForecast>(statusCode: StatusCodes.Status200OK, contentType: "application/json")
+    .Produces(statusCode: StatusCodes.Status401Unauthorized)
+    .Produces<string>(statusCode: StatusCodes.Status500InternalServerError, contentType: "text/plain")
+    .WithTags("weather")
+    .WithName("GetWeatherForecast")
+    .WithOpenApi(operation =>
+    {
+        operation.Summary = "Get weather forecast";
+        operation.Description = "Gets the weather forecast";
+        return operation;
+    });
+    return builder;
+}
+```

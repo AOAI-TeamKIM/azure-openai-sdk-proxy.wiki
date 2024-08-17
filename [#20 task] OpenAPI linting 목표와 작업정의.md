@@ -115,3 +115,4 @@ public ActionResult<Item> GetItem(int id)
 ### `spectral` 사용방법
 
 - 먼저 apiapp 분석이 필요하다
+- https://docs.stoplight.io/docs/spectral/01baf06bdd05a-create-a-ruleset
