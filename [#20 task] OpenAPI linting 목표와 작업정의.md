@@ -116,3 +116,38 @@ public ActionResult<Item> GetItem(int id)
 
 - 먼저 apiapp 분석이 필요하다
 - https://docs.stoplight.io/docs/spectral/01baf06bdd05a-create-a-ruleset
+
+#### asis 분석
+- swagger 설정 :  `src/AzureOpenAIProxy.ApiApp/Extensions/ServiceCollectionExtensions.cs` > `AddOpenApiService` 부분에서 OpenAPI 설정을 함
+- 각 엔드포인트별 OpenAPI 설정 : `src/AzureOpenAIProxy.ApiApp/Endpoints/WeatherForecastEndpoint.cs`와 같이 엔드포인트별로 요청/응답을 어노테이션, 메서드 체인 등으로 설정함
+  - `src/AzureOpenAIProxy.ApiApp/Program.cs` 설정한 엔드포인트를 `app.AddWeatherForecast();` 구문과 같이 추가해줌
+
+#### openapi 린팅 방법
+- vscode/visual studio : `spectral`
+- terminal : `spectral-cli`
+
+#### vscode `spectral` 사용방법
+- [github|spectral-rulesets](https://github.com/stoplightio/spectral-rulesets)
+- [youtube|Stoplight Spectral Overview](https://www.youtube.com/watch?v=YNhllmIjjN0)
+
+```shell
+# .NET 프로젝트를 백그라운드에서 실행
+dotnet run --project src/AzureOpenAIProxy.AppHost &
+
+# .NET 프로젝트의 PID를 저장
+DOTNET_PID=$!
+
+# .NET 프로젝트가 완전히 기동될 때까지 대기 (필요에 따라 조정)
+sleep 10
+
+# Swagger 파일 다운로드
+rm -f swagger.json
+curl https://localhost:7001/swagger/v1.0.0/swagger.json -o swagger.json
+
+# .NET 프로젝트 종료
+kill $DOTNET_PID
+
+# Spectral로 린트 수행
+# node@18 버전으로 실행, node@20에서는 punycode 오류 출력됨
+spectral lint swagger.json
+```
