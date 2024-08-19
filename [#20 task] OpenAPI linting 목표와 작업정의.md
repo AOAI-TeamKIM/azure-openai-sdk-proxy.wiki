@@ -142,12 +142,11 @@ sleep 10
 
 # Swagger 파일 다운로드
 rm -f swagger.json
-curl https://localhost:7001/swagger/v1.0.0/swagger.json -o swagger.json
+curl https://localhost:7001/swagger/v1.0.0/swagger.json -O
 
 # .NET 프로젝트 종료
 kill $DOTNET_PID
 
 # Spectral로 린트 수행
-# node@18 버전으로 실행, node@20에서는 punycode 오류 출력됨
 spectral lint swagger.json
 ```
