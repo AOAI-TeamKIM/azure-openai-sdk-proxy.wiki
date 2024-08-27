@@ -34,3 +34,12 @@ var blob = storage.AddBlobs("blobs");
 ```
 
 Storage container가 docker에서 실행되며 컨테이너 내부에서 각 포트 별로 서비스가 쪼개져서 실행됨
+
+```bash
+2024-08-28T05:49:07.6365935 Azurite Blob service is starting at http://0.0.0.0:10000/
+2024-08-28T05:49:07.6517104 Azurite Blob service is successfully listening at http://0.0.0.0:10000/
+2024-08-28T05:49:07.6517304 Azurite Queue service is starting at http://0.0.0.0:10001/
+2024-08-28T05:49:07.6581897 Azurite Queue service is successfully listening at http://0.0.0.0:10001/
+2024-08-28T05:49:07.6582934 Azurite Table service is starting at http://0.0.0.0:10002/
+2024-08-28T05:49:07.6616330 Azurite Table service is successfully listening at http://0.0.0.0:10002/
+```
