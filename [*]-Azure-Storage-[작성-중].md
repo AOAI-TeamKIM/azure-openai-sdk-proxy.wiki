@@ -47,6 +47,12 @@ builder.AddProject<Projects.WebAPI>("webapi")
 builder.AddAzureTableClient("tables");
 ```
 
+```csharp
+// use case
+var tsc = app.Services.GetRequiredService<TableServiceClient>();
+var table = tsc.GetTableClient("<some_table_for_api>");
+await table.CreateIfNotExistsAsync()
+```
 Local build의 경우 storage container가 docker에서 실행되며 컨테이너 내부에서 각 포트 별로 서비스가 쪼개져서 실행됨
 
 ```bash
