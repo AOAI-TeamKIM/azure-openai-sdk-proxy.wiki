@@ -38,7 +38,9 @@ builder.AddProject<Projects.WebAPI>("webapi")
        .WithExternalHttpEndpoints()
        // storage connection info를 web api project 환경변수에 주입함
        .WithReference(table);
+```
 
+```csharp
 // web api Program.cs
 // App Host에서 생성한 table connection과 parameter가 동일해야 함
 // 주입된 connection info를 가져와 TableServiceClient 서비스 생성
