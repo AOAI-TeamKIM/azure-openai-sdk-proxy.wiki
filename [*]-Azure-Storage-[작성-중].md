@@ -18,7 +18,7 @@ Azure Cloud 설정 방법은 정리 중
 Development 환경은 docker linux container 실행
 
 ```csharp
-
+// App Host Program.cs
 var builder = DistributedApplication.CreateBuilder(args);
 var storage = builder.AddAzureStorage("storage");
 
@@ -34,6 +34,15 @@ var queue = storage.AddQueues("queues");
 // blob service를 추가할 경우
 var blob = storage.AddBlobs("blobs");
 
+builder.AddProject<Projects.WebAPI>("webapi")
+       .WithExternalHttpEndpoints()
+       // storage connection info를 web api project 환경변수에 주입함
+       .WithReference(table);
+
+// web api Program.cs
+// App Host에서 생성한 table connection과 parameter가 동일해야 함
+// 주입된 connection info를 가져와 TableServiceClient 서비스 생성
+builder.AddAzureTableClient("tables");
 ```
 
 Local build의 경우 storage container가 docker에서 실행되며 컨테이너 내부에서 각 포트 별로 서비스가 쪼개져서 실행됨
