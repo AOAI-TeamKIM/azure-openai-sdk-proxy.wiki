@@ -48,7 +48,7 @@ builder.AddAzureTableClient("tables");
 ```
 
 ```csharp
-// use case
+// use case in api endpoint
 var tsc = app.Services.GetRequiredService<TableServiceClient>();
 var table = tsc.GetTableClient("<some_table_for_api>");
 await table.CreateIfNotExistsAsync()
