@@ -13,7 +13,7 @@
 
 ### Environment
 
-Azure Cloud 설정 방법은 정리 중
+Azure Cloud 설정은 code base로 진행할 경우 따로 bicep file을 필요로 하지 않음. 방법은 아래에 기술
 
 Development 환경은 docker linux container 실행
 
