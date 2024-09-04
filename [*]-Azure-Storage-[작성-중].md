@@ -20,6 +20,8 @@ Development 환경은 docker linux container 실행
 ```csharp
 // App Host Program.cs
 var builder = DistributedApplication.CreateBuilder(args);
+
+// Aspire에서 storage account 생성까지 관리할 경우
 var storage = builder.AddAzureStorage("storage");
 
 if (builder.Environment.IsDevelopment())
@@ -39,7 +41,13 @@ builder.AddProject<Projects.WebAPI>("webapi")
        // storage connection info를 web api project 환경변수에 주입함
        .WithReference(table);
 ```
+기존 storage account를 이용하고 싶다면
 
+```csharp
+var tables = builder.AddConnectionString("<connection-string>");
+```
+
+다음은 client에서 사용할 경우를 기술함
 ```csharp
 // web api Program.cs
 // App Host에서 생성한 table connection과 parameter가 동일해야 함
