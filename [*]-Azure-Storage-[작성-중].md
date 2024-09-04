@@ -44,7 +44,8 @@ builder.AddProject<Projects.WebAPI>("webapi")
 기존 storage account를 이용하고 싶다면
 
 ```csharp
-var tables = builder.AddConnectionString("<connection-string>");
+- var storage = builder.AddAzureStorage("storage");
++ var tables = builder.AddConnectionString("<connection-string>");
 ```
 
 다음은 client에서 사용할 경우를 기술함
