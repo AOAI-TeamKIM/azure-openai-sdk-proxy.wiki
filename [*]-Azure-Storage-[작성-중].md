@@ -27,11 +27,11 @@ if (builder.Environment.IsDevelopment())
     storage.RunAsEmulator();
 }
 
-// table storage를 추가할 경우
+// table service를 추가할 경우
 var table = storage.AddTables("tables");
-// queue를 추가할 경우 
+// queue service를 추가할 경우 
 var queue = storage.AddQueues("queues");
-// blob storage를 추가할 경우
+// blob service를 추가할 경우
 var blob = storage.AddBlobs("blobs");
 
 ```
